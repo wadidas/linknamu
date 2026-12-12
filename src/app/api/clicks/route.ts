@@ -5,7 +5,11 @@ import { getClickCounts, getClicksCollection } from "@/lib/mongodb";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  return NextResponse.json(await getClickCounts());
+  const counts = await getClickCounts();
+  if (!counts) {
+    return NextResponse.json({ error: "클릭 수를 불러오지 못했습니다." }, { status: 503 });
+  }
+  return NextResponse.json(counts);
 }
 
 export async function POST(request: Request) {
