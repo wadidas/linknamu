@@ -19,7 +19,7 @@ export default function Profile({ name, bio, imageUrl }: ProfileProps) {
         unoptimized={imageUrl.endsWith(".svg")}
         className="h-32 w-32 rounded-full border-2 border-zinc-900 object-cover dark:border-zinc-100"
       />
-      <h1 className="mt-5 text-[22px] font-semibold leading-7">{name}</h1>
+      <h1 className="mt-5 text-[22px] font-bold leading-7">{name}</h1>
       <p className="mt-3.5 text-[22px] leading-7">{bio}</p>
     </section>
   );
