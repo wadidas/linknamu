@@ -24,15 +24,15 @@ export async function getClicksCollection() {
   return client.db(dbName).collection<{ _id: string; count: number }>("clicks");
 }
 
-/** 링크 id별 클릭 수. DB가 설정되지 않았거나 오류가 나면 빈 객체를 돌려줍니다. */
-export async function getClickCounts(): Promise<Record<string, number>> {
+/** 링크 id별 클릭 수. DB가 설정되지 않았거나 오류가 나면 null을 돌려줍니다. */
+export async function getClickCounts(): Promise<Record<string, number> | null> {
   try {
     const clicks = await getClicksCollection();
-    if (!clicks) return {};
+    if (!clicks) return null;
     const docs = await clicks.find().toArray();
     return Object.fromEntries(docs.map((d) => [d._id, d.count]));
   } catch (error) {
     console.error("클릭 수 조회 실패:", error);
-    return {};
+    return null;
   }
 }
