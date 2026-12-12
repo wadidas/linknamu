@@ -1,38 +1,24 @@
-"use client";
-
 type LinkCardProps = {
-  id: string;
   title: string;
   url: string;
+  count: number;
+  onClick: () => void;
 };
 
-// 클릭 수는 화면에 보여주지 않고 기록만 합니다. (GET /api/clicks로 조회)
-function recordClick(id: string) {
-  const body = JSON.stringify({ id });
-  // 새 탭으로 이동해도 요청이 끊기지 않도록 sendBeacon을 우선 사용합니다.
-  const sent =
-    typeof navigator.sendBeacon === "function" &&
-    navigator.sendBeacon("/api/clicks", new Blob([body], { type: "application/json" }));
-  if (!sent) {
-    fetch("/api/clicks", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body,
-      keepalive: true,
-    }).catch(() => {});
-  }
-}
-
-export default function LinkCard({ id, title, url }: LinkCardProps) {
+export default function LinkCard({ title, url, count, onClick }: LinkCardProps) {
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => recordClick(id)}
-      className="flex h-[61px] w-full items-center justify-center rounded-2xl border-2 border-zinc-900 px-4 text-center font-medium transition hover:bg-zinc-900/5 active:scale-[0.98] dark:border-zinc-100 dark:hover:bg-zinc-100/10"
+      onClick={onClick}
+      // 양옆 칸의 너비를 같게 두어 제목은 가운데, 클릭 수는 오른쪽에 놓습니다.
+      className="grid h-[61px] w-full grid-cols-[1fr_auto_1fr] items-center gap-1 rounded-2xl border-2 border-zinc-900 px-3 text-center font-medium transition hover:bg-zinc-900/5 active:scale-[0.98] dark:border-zinc-100 dark:hover:bg-zinc-100/10"
     >
-      {title}
+      <span className="col-start-2">{title}</span>
+      <span className="justify-self-end whitespace-nowrap text-xs font-normal tabular-nums text-zinc-500 dark:text-zinc-400">
+        {count}회
+      </span>
     </a>
   );
 }
